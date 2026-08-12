@@ -83,16 +83,21 @@ git mv index.html legacy/index.html
 - [ ] **Step 2: Scaffold Next.js into the existing directory**
 
 ```bash
-npx create-next-app@16.3.0 . --typescript --tailwind --app --src-dir --import-alias "@/*" --eslint --no-turbopack --yes
+npx create-next-app@16.3.0 . --typescript --tailwind --app --src-dir --import-alias "@/*" --eslint --yes
 ```
 
-If it refuses because the directory is non-empty, scaffold into a temp directory and copy in:
+If it refuses because the directory is non-empty, scaffold into a temp directory and sync
+it in. **Use `rsync` with these exclusions, not `cp -r`** — the scaffold creates its own
+`.git/`, and copying it over yours destroys the repository history:
 
 ```bash
-npx create-next-app@16.3.0 /tmp/ata-scaffold --typescript --tailwind --app --src-dir --import-alias "@/*" --eslint --no-turbopack --yes
-cp -r /tmp/ata-scaffold/. .
-rm -rf /tmp/ata-scaffold .git-scaffold
+npx create-next-app@16.3.0 /tmp/ata-scaffold --typescript --tailwind --app --src-dir --import-alias "@/*" --eslint --yes
+rsync -a --exclude='.git' --exclude='node_modules' /tmp/ata-scaffold/ .
+rm -rf /tmp/ata-scaffold
+npm install
 ```
+
+Next 16.3 uses Turbopack as its stable default and no longer accepts `--no-turbopack`.
 
 - [ ] **Step 3: Install the remaining dependencies**
 
