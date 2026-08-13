@@ -15,7 +15,6 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
-import { Card } from "@/components/ui/Card";
 import { useMeetingStore } from "../model/store";
 import { scheduleFor } from "../model/time";
 import { SortableAgendaRow } from "./SortableAgendaRow";
@@ -55,7 +54,7 @@ export function AgendaList() {
           items={agenda.map((item) => item.id)}
           strategy={verticalListSortingStrategy}
         >
-          <Card>
+          <div className="grid gap-2.5">
             {agenda.map((item, index) => (
               <SortableAgendaRow
                 key={item.id}
@@ -64,7 +63,7 @@ export function AgendaList() {
                 startsAt={schedule[index].start}
               />
             ))}
-          </Card>
+          </div>
         </SortableContext>
       </DndContext>
 

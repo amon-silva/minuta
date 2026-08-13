@@ -28,7 +28,9 @@
     "decrease": "Remove 5 minutes",
     "remove": "Remove item {number}",
     "reorder": "Move item {number}. Use the up and down arrow keys.",
-    "add": "+ Add item"
+    "add": "+ Add item",
+    "endsAt": "ends {time}",
+    "noParticipants": "Add attendees to get suggestions here"
   },
   "chrome": {
     "theme": "Toggle light and dark theme",
@@ -100,6 +102,7 @@
     "placeholder": "Name, then a comma",
     "remove": "Remove {name}",
     "removed": "{name} removed",
-    "recent": "Recently used"
+    "recent": "Recently used",
+    "fromMeeting": "Meeting attendees"
   }
 }

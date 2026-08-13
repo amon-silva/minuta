@@ -30,8 +30,9 @@ export function LocationField() {
   );
 
   function choose(suggestion: PlaceSuggestion) {
-    setMeta("location", [suggestion.primary, suggestion.secondary].filter(Boolean).join(", "));
-    close();
+    const chosen = [suggestion.primary, suggestion.secondary].filter(Boolean).join(", ");
+    setMeta("location", chosen);
+    close(chosen);
     setMapOpen(false);
   }
 

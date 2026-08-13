@@ -15,7 +15,7 @@ export function MinutesStepper({
   return (
     <div
       data-print-hidden
-      className="flex items-center gap-0.5 rounded-full border-[1.5px] border-line p-0.5"
+      className="inline-flex w-fit shrink-0 items-center gap-0.5 rounded-full border-[1.5px] border-line p-0.5"
     >
       <button
         type="button"
@@ -25,7 +25,7 @@ export function MinutesStepper({
       >
         −
       </button>
-      <span className="min-w-[52px] text-center font-mono text-[13px]">
+      <span className="min-w-[56px] text-center font-mono text-[13px] tabular-nums">
         {t("minutes", { count: minutes })}
       </span>
       <button

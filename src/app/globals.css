@@ -61,6 +61,20 @@
   }
 }
 
+/* The agenda row's left border and its stripe in the ribbon carry the same
+   colour, so a row and its slice read as one thing. The palette starts dark,
+   which disappears against the dark theme — both are lifted together so the
+   pairing survives. */
+.agenda-rail {
+  border-left-color: var(--rail, var(--color-line));
+}
+html.dark .agenda-rail {
+  border-left-color: color-mix(in oklab, var(--rail, var(--color-line)), white 32%);
+}
+html.dark .ribbon-seg {
+  filter: brightness(1.3);
+}
+
 @media print {
   body {
     background: #fff;

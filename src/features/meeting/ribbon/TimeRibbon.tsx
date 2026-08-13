@@ -74,7 +74,7 @@ export function TimeRibbon() {
                   flex: `0 0 ${segment.ratio * 100}%`,
                   background: segment.overTarget ? undefined : segment.color,
                 }}
-                className={`flex min-w-[2px] items-center justify-center overflow-hidden whitespace-nowrap font-mono text-[10.5px] text-white ${
+                className={`ribbon-seg flex min-w-[2px] items-center justify-center overflow-hidden whitespace-nowrap font-mono text-[10.5px] text-white ${
                   segment.overTarget ? "bg-alert" : ""
                 }`}
               >

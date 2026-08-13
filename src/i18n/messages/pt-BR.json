@@ -28,7 +28,9 @@
     "decrease": "Diminuir 5 minutos",
     "remove": "Remover item {number}",
     "reorder": "Mover item {number}. Use as setas para cima e para baixo.",
-    "add": "+ Adicionar item"
+    "add": "+ Adicionar item",
+    "endsAt": "termina {time}",
+    "noParticipants": "Adicione participantes para sugerir aqui"
   },
   "chrome": {
     "theme": "Alternar tema claro e escuro",
@@ -100,6 +102,7 @@
     "placeholder": "Nome, depois vírgula",
     "remove": "Remover {name}",
     "removed": "{name} removido",
-    "recent": "Usados recentemente"
+    "recent": "Usados recentemente",
+    "fromMeeting": "Participantes da reunião"
   }
 }

@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { useTranslations } from "next-intl";
+import { OwnerField } from "@/features/participants/OwnerField";
 import { useMeetingStore } from "../model/store";
 import type { ActionItem } from "../model/types";
 
@@ -30,17 +31,11 @@ export function ActionRow({ action, index }: { action: ActionItem; index: number
           className={inputClass}
         />
       </div>
-      <div>
-        <label htmlFor={ids.owner} className={labelClass}>
-          {t("owner")}
-        </label>
-        <input
-          id={ids.owner}
-          value={action.owner}
-          onChange={(e) => update(action.id, { owner: e.target.value })}
-          className={inputClass}
-        />
-      </div>
+      <OwnerField
+        label={t("owner")}
+        value={action.owner}
+        onChange={(value) => update(action.id, { owner: value })}
+      />
       <div>
         <label htmlFor={ids.due} className={labelClass}>
           {t("due")}

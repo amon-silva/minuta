@@ -67,12 +67,20 @@ export function useSuggestions<T>(
     [items.length],
   );
 
-  const close = useCallback(() => {
-    controller.current?.abort();
-    setClosedFor(trimmed);
-    setHighlighted(-1);
-    setLoading(false);
-  }, [trimmed]);
+  /**
+   * Dismisses the list. Pass the value the field will hold next when closing
+   * because the user picked something — otherwise the list reopens the moment
+   * the new value differs from the dismissed one.
+   */
+  const close = useCallback(
+    (forValue?: string) => {
+      controller.current?.abort();
+      setClosedFor((forValue ?? trimmed).trim());
+      setHighlighted(-1);
+      setLoading(false);
+    },
+    [trimmed],
+  );
 
   const open = useCallback(() => setClosedFor(null), []);
 
