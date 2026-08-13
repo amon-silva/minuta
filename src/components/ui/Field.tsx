@@ -20,7 +20,9 @@ export function Field({
         className="mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted"
       >
         {label}
-        {optional ? <span className="ml-1 lowercase tracking-[0.08em]">{optional}</span> : null}
+        {optional ? (
+          <span className="ml-1 lowercase tracking-[0.08em]">({optional})</span>
+        ) : null}
       </label>
       {children}
     </div>
