@@ -7,6 +7,7 @@ import { MeetingMetaCard } from "./MeetingMetaCard";
 import { AgendaList } from "./agenda/AgendaList";
 import { TimeRibbon } from "./ribbon/TimeRibbon";
 import { ActionList } from "./actions/ActionList";
+import { ExportBar } from "@/features/export/ExportBar";
 
 export function MeetingEditor() {
   const hydrated = useMeetingStore((s) => s.hydrated);
@@ -30,6 +31,7 @@ export function MeetingEditor() {
       <TimeRibbon />
       <AgendaList />
       <ActionList />
+      <ExportBar />
     </>
   );
 }

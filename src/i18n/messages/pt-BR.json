@@ -30,6 +30,37 @@
     "reorder": "Mover item {number}. Use as setas para cima e para baixo.",
     "add": "+ Adicionar item"
   },
+  "export": {
+    "hint": "Gere o arquivo e abra no Google Docs, ou copie e cole direto.",
+    "calendar": "Google Agenda",
+    "copy": "Copiar ata",
+    "print": "Imprimir / PDF",
+    "download": "Baixar documento",
+    "copied": "Ata copiada — cole em um Google Doc.",
+    "copyFailed": "A cópia foi bloqueada aqui. Use Baixar documento.",
+    "downloaded": "Documento baixado — envie ao Drive e abra com Google Docs.",
+    "needDate": "Defina a data da reunião primeiro.",
+    "needDuration": "Defina os minutos dos itens para calcular a duração."
+  },
+  "document": {
+    "minutesTitle": "Ata",
+    "agenda": "Pauta",
+    "actions": "Ações",
+    "attendees": "Participantes",
+    "location": "Local",
+    "link": "Link",
+    "time": "Hora",
+    "item": "Item",
+    "owner": "Responsável",
+    "duration": "Tempo",
+    "notes": "Decisões / observações",
+    "action": "Ação",
+    "due": "Prazo",
+    "total": "Total",
+    "untitledItem": "Item {number}",
+    "fallbackTitle": "Reunião",
+    "fallbackFileName": "reuniao"
+  },
   "actions": {
     "heading": "Ações",
     "action": "Ação",

@@ -30,6 +30,37 @@
     "reorder": "Move item {number}. Use the up and down arrow keys.",
     "add": "+ Add item"
   },
+  "export": {
+    "hint": "Generate the file and open it in Google Docs, or copy and paste it directly.",
+    "calendar": "Google Calendar",
+    "copy": "Copy minutes",
+    "print": "Print / PDF",
+    "download": "Download document",
+    "copied": "Minutes copied — paste into a Google Doc.",
+    "copyFailed": "Copying was blocked here. Use Download document.",
+    "downloaded": "Document downloaded — upload it to Drive and open with Google Docs.",
+    "needDate": "Set the meeting date first.",
+    "needDuration": "Set the item minutes to compute the duration."
+  },
+  "document": {
+    "minutesTitle": "Minutes",
+    "agenda": "Agenda",
+    "actions": "Action items",
+    "attendees": "Attendees",
+    "location": "Location",
+    "link": "Link",
+    "time": "Time",
+    "item": "Item",
+    "owner": "Owner",
+    "duration": "Duration",
+    "notes": "Decisions / notes",
+    "action": "Action",
+    "due": "Due",
+    "total": "Total",
+    "untitledItem": "Item {number}",
+    "fallbackTitle": "Meeting",
+    "fallbackFileName": "meeting"
+  },
   "actions": {
     "heading": "Action items",
     "action": "Action",
