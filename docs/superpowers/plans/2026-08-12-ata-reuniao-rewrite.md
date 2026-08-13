@@ -831,8 +831,11 @@ describe("normalizeName", () => {
 });
 
 describe("parseToken", () => {
-  it("reads a bare name", () => {
-    expect(parseToken("Ana Souza")).toMatchObject({ name: "Ana Souza", email: undefined });
+  it("reads a bare name, attaching no email", () => {
+    // toMatchObject would demand the key exist; a bare name omits it entirely.
+    const parsed = parseToken("Ana Souza")!;
+    expect(parsed.name).toBe("Ana Souza");
+    expect(parsed.email).toBeUndefined();
   });
 
   it("reads a name with an angle-bracketed address", () => {
