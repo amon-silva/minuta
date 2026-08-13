@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
 import { ParticipantField } from "@/features/participants/ParticipantField";
+import { LocationField } from "@/features/location/LocationField";
 import { useMeetingStore } from "./model/store";
 
 const inputClass =
@@ -76,6 +77,8 @@ export function MeetingMetaCard() {
         onAdd={addParticipants}
         onRemove={removeParticipant}
       />
+
+      <LocationField />
 
       <Field
         label={t("link")}

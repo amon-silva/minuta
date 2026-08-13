@@ -30,6 +30,16 @@
     "reorder": "Mover item {number}. Use as setas para cima e para baixo.",
     "add": "+ Adicionar item"
   },
+  "location": {
+    "openMaps": "Abrir no Maps",
+    "showMap": "Mostrar mapa aqui",
+    "hideMap": "Esconder mapa",
+    "needLocation": "Preencha o local para abrir no Maps.",
+    "needLocationMap": "Preencha o local para ver o mapa.",
+    "source": "Endereços do OpenStreetMap",
+    "mapTitle": "Mapa do local",
+    "mapHint": "Mapa não bateu com o endereço? Use Abrir no Maps."
+  },
   "export": {
     "hint": "Gere o arquivo e abra no Google Docs, ou copie e cole direto.",
     "calendar": "Google Agenda",
