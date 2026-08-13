@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ata de reunião</title>
+    <script>
+      // Stands in for the locale negotiation the middleware did on a server.
+      // Reads the browser's preferences and redirects to a prefixed locale.
+      (function () {
+        var supported = ["pt-BR", "en-US"];
+        var fallback = "pt-BR";
+        var wanted = navigator.languages || [navigator.language || fallback];
+        var chosen = fallback;
+
+        found: for (var i = 0; i < wanted.length; i++) {
+          var tag = String(wanted[i]).toLowerCase();
+          for (var j = 0; j < supported.length; j++) {
+            var option = supported[j].toLowerCase();
+            if (tag === option || tag.split("-")[0] === option.split("-")[0]) {
+              chosen = supported[j];
+              break found;
+            }
+          }
+        }
+
+        // This file sits at the site root, so its own path is the base path —
+        // which makes the redirect work under /<repo>/ and a custom domain alike.
+        var base = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
+        location.replace(base + chosen + "/");
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=pt-BR/" />
+  </head>
+  <body>
+    <p><a href="pt-BR/">Ata de reunião</a></p>
+  </body>
+</html>

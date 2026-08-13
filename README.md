@@ -50,8 +50,34 @@ Writing `Ana <ana@x.com>` attaches an email to the tag.
 
 ## Deploying
 
-Push to a Git remote and import the repository in Vercel. The defaults are correct; there
-is nothing to configure.
+The app is a static site — no server, no API routes, no environment variables — so it is
+published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The
+workflow runs the tests and the linter first, so a red build never reaches the site.
+
+Enable it once, under **Settings → Pages → Source → GitHub Actions**.
+
+Two details that matter if you change the hosting:
+
+- `NEXT_PUBLIC_BASE_PATH` is set to `/minuta` in the workflow because Pages serves the repo
+  under that path. Moving to a custom domain at the root means clearing it.
+- `public/.nojekyll` must stay. Without it, Pages runs Jekyll, which skips directories
+  beginning with an underscore and silently removes `_next/` — every asset 404s.
+
+To check the real output locally:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/minuta npm run build
+mkdir -p /tmp/pages/minuta && cp -r out/. /tmp/pages/minuta/
+cd /tmp/pages && python3 -m http.server 4321
+# http://localhost:4321/minuta/
+```
+
+### Locales without a server
+
+A static host cannot read `Accept-Language`, so there is no middleware and every route
+carries its locale: `/pt-BR/` and `/en-US/`. `public/index.html` sits at the root, reads
+`navigator.languages`, and redirects — the client-side stand-in for what the middleware
+used to do, with a `<meta refresh>` fallback when JavaScript is off.
 
 ## Not included
 

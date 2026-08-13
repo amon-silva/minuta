@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { Toaster } from "@/components/ui/Toaster";
@@ -40,6 +41,10 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+
+  // Opts this route into static rendering; without it next-intl reads headers()
+  // to resolve the locale, which a static export cannot do.
+  setRequestLocale(locale);
 
   return (
     // suppressHydrationWarning: the pre-paint script below adds the `dark` class

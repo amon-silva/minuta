@@ -1,11 +1,13 @@
-import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MeetingEditor } from "@/features/meeting/MeetingEditor";
 import { SaveIndicator } from "@/features/meeting/SaveIndicator";
 
-export default function HomePage() {
-  const t = useTranslations("app");
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("app");
 
   return (
     <main className="mx-auto max-w-[880px] px-5 pt-7 pb-20">
