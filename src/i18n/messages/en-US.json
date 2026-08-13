@@ -30,6 +30,15 @@
     "reorder": "Move item {number}. Use the up and down arrow keys.",
     "add": "+ Add item"
   },
+  "actions": {
+    "heading": "Action items",
+    "action": "Action",
+    "actionPlaceholder": "What needs to happen",
+    "owner": "Owner",
+    "due": "Due",
+    "remove": "Remove action {number}",
+    "add": "+ Add action"
+  },
   "ribbon": {
     "title": "How the time is distributed",
     "empty": "Set the minutes for each item to see the distribution.",

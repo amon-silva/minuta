@@ -30,6 +30,15 @@
     "reorder": "Mover item {number}. Use as setas para cima e para baixo.",
     "add": "+ Adicionar item"
   },
+  "actions": {
+    "heading": "Ações",
+    "action": "Ação",
+    "actionPlaceholder": "O que precisa ser feito",
+    "owner": "Responsável",
+    "due": "Prazo",
+    "remove": "Remover ação {number}",
+    "add": "+ Adicionar ação"
+  },
   "ribbon": {
     "title": "Como o tempo se distribui",
     "empty": "Defina os minutos de cada item para ver a distribuição.",
