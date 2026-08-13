@@ -1,17 +1,42 @@
 "use client";
 
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/Card";
 import { useMeetingStore } from "../model/store";
 import { scheduleFor } from "../model/time";
-import { AgendaItemRow } from "./AgendaItemRow";
+import { SortableAgendaRow } from "./SortableAgendaRow";
 
 export function AgendaList() {
   const t = useTranslations("agenda");
   const agenda = useMeetingStore((s) => s.agenda);
   const startTime = useMeetingStore((s) => s.meta.startTime);
   const addAgendaItem = useMeetingStore((s) => s.addAgendaItem);
+  const moveAgendaItem = useMeetingStore((s) => s.moveAgendaItem);
   const schedule = scheduleFor(agenda, startTime);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  function onDragEnd(event: DragEndEvent) {
+    const { active, over } = event;
+    if (over && active.id !== over.id) moveAgendaItem(String(active.id), String(over.id));
+  }
 
   return (
     <section>
@@ -25,16 +50,23 @@ export function AgendaList() {
         </span>
       </div>
 
-      <Card>
-        {agenda.map((item, index) => (
-          <AgendaItemRow
-            key={item.id}
-            item={item}
-            index={index}
-            startsAt={schedule[index].start}
-          />
-        ))}
-      </Card>
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+        <SortableContext
+          items={agenda.map((item) => item.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          <Card>
+            {agenda.map((item, index) => (
+              <SortableAgendaRow
+                key={item.id}
+                item={item}
+                index={index}
+                startsAt={schedule[index].start}
+              />
+            ))}
+          </Card>
+        </SortableContext>
+      </DndContext>
 
       <button
         type="button"
