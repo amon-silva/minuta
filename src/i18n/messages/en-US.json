@@ -30,6 +30,16 @@
     "reorder": "Move item {number}. Use the up and down arrow keys.",
     "add": "+ Add item"
   },
+  "ribbon": {
+    "title": "How the time is distributed",
+    "empty": "Set the minutes for each item to see the distribution.",
+    "target": "target",
+    "summary": "{total} min · ends {end} · {balance}",
+    "onTarget": "on target",
+    "slack": "{count} min to spare",
+    "over": "{count} min over target",
+    "segment": "{label}, {start} to {end}, {minutes} min"
+  },
   "participants": {
     "label": "Attendees",
     "placeholder": "Name, then a comma",

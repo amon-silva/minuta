@@ -5,6 +5,7 @@ import { useMeetingStore } from "./model/store";
 import { todayISO } from "./model/time";
 import { MeetingMetaCard } from "./MeetingMetaCard";
 import { AgendaList } from "./agenda/AgendaList";
+import { TimeRibbon } from "./ribbon/TimeRibbon";
 
 export function MeetingEditor() {
   const hydrated = useMeetingStore((s) => s.hydrated);
@@ -25,6 +26,7 @@ export function MeetingEditor() {
   return (
     <>
       <MeetingMetaCard />
+      <TimeRibbon />
       <AgendaList />
     </>
   );

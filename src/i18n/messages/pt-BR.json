@@ -30,6 +30,16 @@
     "reorder": "Mover item {number}. Use as setas para cima e para baixo.",
     "add": "+ Adicionar item"
   },
+  "ribbon": {
+    "title": "Como o tempo se distribui",
+    "empty": "Defina os minutos de cada item para ver a distribuição.",
+    "target": "alvo",
+    "summary": "{total} min · termina {end} · {balance}",
+    "onTarget": "no alvo",
+    "slack": "{count} min de folga",
+    "over": "{count} min acima do alvo",
+    "segment": "{label}, {start} às {end}, {minutes} min"
+  },
   "participants": {
     "label": "Participantes",
     "placeholder": "Nome, depois vírgula",
