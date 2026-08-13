@@ -27,6 +27,14 @@ export function totalMinutes(agenda: AgendaItem[]): number {
   return agenda.reduce((sum, item) => sum + safeMinutes(item.minutes), 0);
 }
 
+/** Local calendar date as yyyy-mm-dd. Never use toISOString(), which reports UTC. */
+export function todayISO(now: Date = new Date()): string {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export function scheduleFor(
   agenda: AgendaItem[],
   startTime: string,

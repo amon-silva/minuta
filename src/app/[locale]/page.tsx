@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { MeetingEditor } from "@/features/meeting/MeetingEditor";
 
 export default function HomePage() {
   const t = useTranslations("app");
@@ -11,6 +12,7 @@ export default function HomePage() {
       <h1 className="mb-6 max-w-[16ch] font-display text-[clamp(30px,5vw,46px)] font-extrabold leading-[1.02] tracking-[-0.02em]">
         {t("headline")}
       </h1>
+      <MeetingEditor />
     </main>
   );
 }
