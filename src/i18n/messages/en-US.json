@@ -30,6 +30,11 @@
     "reorder": "Move item {number}. Use the up and down arrow keys.",
     "add": "+ Add item"
   },
+  "chrome": {
+    "theme": "Toggle light and dark theme",
+    "language": "Language",
+    "saved": "Draft saved in this browser"
+  },
   "location": {
     "openMaps": "Open in Maps",
     "showMap": "Show map here",

@@ -30,6 +30,11 @@
     "reorder": "Mover item {number}. Use as setas para cima e para baixo.",
     "add": "+ Adicionar item"
   },
+  "chrome": {
+    "theme": "Alternar tema claro e escuro",
+    "language": "Idioma",
+    "saved": "Rascunho salvo neste navegador"
+  },
   "location": {
     "openMaps": "Abrir no Maps",
     "showMap": "Mostrar mapa aqui",

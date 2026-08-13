@@ -48,3 +48,13 @@
     }
   }
 }
+
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+  [data-print-hidden] {
+    display: none !important;
+  }
+}

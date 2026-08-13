@@ -42,6 +42,14 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <head>
+        {/* Runs before first paint so a dark-mode user never sees a white flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('ata:theme:v1');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;if(d)document.documentElement.classList.add('dark')}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body>
         <NextIntlClientProvider>
           {children}
