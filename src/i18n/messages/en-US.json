@@ -15,6 +15,21 @@
     "location": "Location",
     "locationPlaceholder": "Address, room, or landmark"
   },
+  "agenda": {
+    "heading": "Agenda",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "itemLabel": "Item {number}",
+    "itemPlaceholder": "What will be covered",
+    "owner": "Owner",
+    "ownerPlaceholder": "Who leads it",
+    "notePlaceholder": "Decision, next step, or note",
+    "minutes": "{count} min",
+    "increase": "Add 5 minutes",
+    "decrease": "Remove 5 minutes",
+    "remove": "Remove item {number}",
+    "reorder": "Move item {number}. Use the up and down arrow keys.",
+    "add": "+ Add item"
+  },
   "participants": {
     "label": "Attendees",
     "placeholder": "Name, then a comma",

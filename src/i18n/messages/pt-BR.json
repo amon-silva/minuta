@@ -15,6 +15,21 @@
     "location": "Local",
     "locationPlaceholder": "Endereço, sala ou referência"
   },
+  "agenda": {
+    "heading": "Pauta",
+    "count": "{count, plural, one {# item} other {# itens}}",
+    "itemLabel": "Item {number}",
+    "itemPlaceholder": "O que será tratado",
+    "owner": "Responsável",
+    "ownerPlaceholder": "Quem conduz",
+    "notePlaceholder": "Decisão, encaminhamento ou observação",
+    "minutes": "{count} min",
+    "increase": "Aumentar 5 minutos",
+    "decrease": "Diminuir 5 minutos",
+    "remove": "Remover item {number}",
+    "reorder": "Mover item {number}. Use as setas para cima e para baixo.",
+    "add": "+ Adicionar item"
+  },
   "participants": {
     "label": "Participantes",
     "placeholder": "Nome, depois vírgula",
