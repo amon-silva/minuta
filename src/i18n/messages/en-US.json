@@ -14,5 +14,12 @@
     "linkPlaceholder": "https://meet.google.com/…",
     "location": "Location",
     "locationPlaceholder": "Address, room, or landmark"
+  },
+  "participants": {
+    "label": "Attendees",
+    "placeholder": "Name, then a comma",
+    "remove": "Remove {name}",
+    "removed": "{name} removed",
+    "recent": "Recently used"
   }
 }

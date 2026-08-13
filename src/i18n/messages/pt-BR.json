@@ -14,5 +14,12 @@
     "linkPlaceholder": "https://meet.google.com/…",
     "location": "Local",
     "locationPlaceholder": "Endereço, sala ou referência"
+  },
+  "participants": {
+    "label": "Participantes",
+    "placeholder": "Nome, depois vírgula",
+    "remove": "Remover {name}",
+    "removed": "{name} removido",
+    "recent": "Usados recentemente"
   }
 }
