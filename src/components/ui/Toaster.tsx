@@ -17,7 +17,7 @@ export function Toaster() {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-[22px] left-1/2 z-50 -translate-x-1/2 rounded-full bg-ink px-[18px] py-2.5 text-[13.5px] text-paper transition-opacity ${
+      className={`fixed bottom-[22px] left-1/2 z-50 -translate-x-1/2 rounded-full bg-dock px-[18px] py-2.5 text-[13.5px] text-dock-fg transition-opacity ${
         message ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >

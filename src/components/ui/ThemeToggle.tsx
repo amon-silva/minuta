@@ -1,29 +1,66 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 
 export const THEME_KEY = "ata:theme:v1";
 
+// The theme lives on <html>, outside React. useSyncExternalStore reads it
+// without an effect-then-setState cascade.
+const listeners = new Set<() => void>();
+
+function emit() {
+  for (const listener of listeners) listener();
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function isDarkNow() {
+  return document.documentElement.classList.contains("dark");
+}
+
+/** Resolves the stored preference (or the OS default) and stamps it on <html>. */
+export function applyStoredTheme(): boolean {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(THEME_KEY);
+  } catch {
+    // Unreadable storage just means we fall back to the OS preference.
+  }
+  const isDark = stored
+    ? stored === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.classList.toggle("dark", isDark);
+  emit();
+  return isDark;
+}
+
 export function ThemeToggle() {
   const t = useTranslations("chrome");
-  const [dark, setDark] = useState(false);
+  const dark = useSyncExternalStore(subscribe, isDarkNow, () => false);
 
-  // Read from the DOM, not storage: the pre-paint script in the layout has
-  // already resolved the preference and stamped the class.
+  // Re-applies the stored preference on every mount, not just the first. A
+  // client-side navigation between locales re-renders <html>, and the server's
+  // className has no `dark` class — so React wipes what the pre-hydration
+  // script added. This heals it; the script still prevents the first-load flash.
   useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
+    applyStoredTheme();
   }, []);
 
   function toggle() {
     const next = !dark;
-    setDark(next);
     document.documentElement.classList.toggle("dark", next);
     try {
       localStorage.setItem(THEME_KEY, next ? "dark" : "light");
     } catch {
       // A rejected write only costs the preference, not the toggle.
     }
+    emit();
   }
 
   return (

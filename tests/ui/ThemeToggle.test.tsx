@@ -33,9 +33,24 @@ describe("ThemeToggle", () => {
     expect(localStorage.getItem(THEME_KEY)).toBe("light");
   });
 
-  it("reflects a theme the pre-paint script already applied", () => {
-    document.documentElement.classList.add("dark");
+  it("reflects a stored dark preference on mount", () => {
+    localStorage.setItem(THEME_KEY, "dark");
     renderWithIntl(<ThemeToggle />);
     expect(toggle()).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("re-applies the stored theme to <html> on mount", () => {
+    // A locale navigation re-renders <html> and strips the class; mounting must heal it.
+    localStorage.setItem(THEME_KEY, "dark");
+    document.documentElement.classList.remove("dark");
+    renderWithIntl(<ThemeToggle />);
+    expect(document.documentElement).toHaveClass("dark");
+  });
+
+  it("clears the class on mount when the stored preference is light", () => {
+    localStorage.setItem(THEME_KEY, "light");
+    document.documentElement.classList.add("dark");
+    renderWithIntl(<ThemeToggle />);
+    expect(document.documentElement).not.toHaveClass("dark");
   });
 });

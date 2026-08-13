@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ata de reunião
 
-## Getting Started
+Meeting agenda and minutes editor. Plan the agenda, watch the time distribute against a
+target, capture decisions, and export the minutes.
 
-First, run the development server:
+Portuguese (pt-BR) and English (en-US).
+
+## Running it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | Does |
+|---|---|
+| `npm run dev` | Development server on http://localhost:3000 |
+| `npm test` | Unit and component tests |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No environment variables, no accounts, no external services to configure.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it is organised
 
-## Learn More
+Domain logic lives in pure modules and is tested directly; components render them.
 
-To learn more about Next.js, take a look at the following resources:
+- `src/features/meeting/model/` — types, Zod schema, time math, Zustand store
+- `src/features/meeting/ribbon/ribbon-math.ts` — ribbon geometry
+- `src/features/participants/parse-participants.ts` — tag parsing and dedup
+- `src/features/export/` — minutes document and calendar link generation
+- `src/components/ui/` — shared primitives, including the suggestion hook both
+  autocompletes use
+- `src/i18n/messages/` — every user-facing string
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The draft is saved to `localStorage` (`ata:draft:v1`) and validated with Zod on load, so a
+stale or corrupt draft is discarded rather than crashing the editor.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Design tokens live in the `@theme` block of `src/app/globals.css`. Tailwind v4 has no
+`tailwind.config.js`; that CSS block is where colours and fonts are changed.
 
-## Deploy on Vercel
+## Participants
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Type a name and press `,`, `;`, or Enter to turn it into a tag. Pasting
+`Ana, Bruno; Carla` creates three at once. Each tag has a `×` that removes it; with a tag
+focused, Backspace or Delete does the same, and the arrow keys move between tags.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Names you have used before are suggested as you type, from a list kept in this browser.
+Writing `Ana <ana@x.com>` attaches an email to the tag.
+
+## Deploying
+
+Push to a Git remote and import the repository in Vercel. The defaults are correct; there
+is nothing to configure.
+
+## Not included
+
+Google Drive export, Contacts autocomplete, and importing a meeting from Google Calendar
+all require OAuth and a Google Cloud project, and are deliberately out of scope. The
+"Google Agenda" button uses a plain prefilled URL and needs no account.
+
+See `docs/superpowers/specs/2026-08-12-ata-reuniao-design.md` for the design decisions and
+`docs/superpowers/plans/2026-08-12-ata-reuniao-rewrite.md` for how it was built.

@@ -17,39 +17,33 @@ export function useSuggestions<T>(
   query: string,
   { minChars = 2, debounceMs = 250, enabled = true }: Options = {},
 ) {
-  const [items, setItems] = useState<T[]>([]);
+  const [fetched, setFetched] = useState<T[]>([]);
   const [loading, setLoading] = useState(false);
   const [highlighted, setHighlighted] = useState(-1);
-  const [closed, setClosed] = useState(false);
+  // The query the user dismissed the list on, rather than a boolean that an
+  // effect would have to reset — deriving avoids a setState-in-effect cascade.
+  const [closedFor, setClosedFor] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
 
   const trimmed = query.trim();
-  const active = enabled && !closed && trimmed.length >= minChars;
-
-  useEffect(() => setClosed(false), [trimmed]);
+  const active = enabled && closedFor !== trimmed && trimmed.length >= minChars;
+  const items = active ? fetched : [];
 
   useEffect(() => {
-    controller.current?.abort();
-
-    if (!active) {
-      setItems([]);
-      setHighlighted(-1);
-      setLoading(false);
-      return;
-    }
+    if (!active) return;
 
     const abort = new AbortController();
     controller.current = abort;
-    setLoading(true);
 
     const timer = setTimeout(async () => {
+      setLoading(true);
       try {
         const found = await source.search(trimmed, abort.signal);
         if (abort.signal.aborted) return;
-        setItems(found);
+        setFetched(found);
         setHighlighted(-1);
       } catch {
-        if (!abort.signal.aborted) setItems([]);
+        if (!abort.signal.aborted) setFetched([]);
       } finally {
         if (!abort.signal.aborted) setLoading(false);
       }
@@ -75,13 +69,12 @@ export function useSuggestions<T>(
 
   const close = useCallback(() => {
     controller.current?.abort();
-    setClosed(true);
-    setItems([]);
+    setClosedFor(trimmed);
     setHighlighted(-1);
     setLoading(false);
-  }, []);
+  }, [trimmed]);
 
-  const open = useCallback(() => setClosed(false), []);
+  const open = useCallback(() => setClosedFor(null), []);
 
   return { items, loading, highlighted, setHighlighted, moveHighlight, close, open };
 }

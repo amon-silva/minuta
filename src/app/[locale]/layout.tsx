@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
@@ -41,16 +42,22 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <head>
-        {/* Runs before first paint so a dark-mode user never sees a white flash. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('ata:theme:v1');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;if(d)document.documentElement.classList.add('dark')}catch(e){}})()`,
-          }}
-        />
-      </head>
+    // suppressHydrationWarning: the pre-paint script below adds the `dark` class
+    // to <html> before React hydrates, so the class list intentionally differs
+    // from the server's. It applies only to this element's own attributes.
+    <html
+      lang={locale}
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        {/* Runs before hydration so a dark-mode user never sees a white flash.
+            next/script rather than a raw <script>, which React warns about
+            re-encountering on client navigation. ThemeToggle re-applies the
+            class on mount, since navigation re-renders <html>. */}
+        <Script id="theme" strategy="beforeInteractive">
+          {`(function(){try{var s=localStorage.getItem('ata:theme:v1');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;if(d)document.documentElement.classList.add('dark')}catch(e){}})()`}
+        </Script>
         <NextIntlClientProvider>
           {children}
           <Toaster />

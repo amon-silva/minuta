@@ -67,9 +67,9 @@ export function ExportBar() {
   return (
     <div
       data-print-hidden
-      className="sticky bottom-3.5 z-[14] mt-9 flex flex-wrap items-center gap-2.5 rounded-card bg-ink px-3.5 py-3"
+      className="sticky bottom-3.5 z-[14] mt-9 flex flex-wrap items-center gap-2.5 rounded-card bg-dock px-3.5 py-3"
     >
-      <span className="mr-auto font-mono text-[11px] text-[#9AA6A2]">{t("hint")}</span>
+      <span className="mr-auto font-mono text-[11px] text-dock-muted">{t("hint")}</span>
       <Button onClick={onCalendar}>{t("calendar")}</Button>
       <Button onClick={onCopy}>{t("copy")}</Button>
       <Button onClick={() => window.print()}>{t("print")}</Button>

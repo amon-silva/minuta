@@ -16,6 +16,18 @@
   --color-amber: #c68a12;
 
   --radius-card: 10px;
+
+  /* Deliberately dark surfaces — the export dock, toasts, and the ribbon tooltip
+     stay dark in both themes, so these must NOT be redefined under html.dark.
+     Mixing them with the inverting tokens is what made the dock unreadable. */
+  --color-dock: #14181a;
+  --color-dock-fg: #f3f4f1;
+  --color-dock-muted: #9aa6a2;
+  --color-dock-raised: #2c3436;
+  --color-dock-raised-hover: #3a4446;
+  --color-dock-accent: #8fc7b9;
+  --color-dock-accent-hover: #a6d5c8;
+  --color-dock-accent-fg: #0e2b28;
 }
 
 @layer base {

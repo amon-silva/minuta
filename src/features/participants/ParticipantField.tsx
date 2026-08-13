@@ -33,10 +33,10 @@ export function ParticipantField({
 
   const [query, setQuery] = useState("");
   const [announcement, setAnnouncement] = useState("");
-  const [focusTarget, setFocusTarget] = useState<number | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const tagRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const pendingFocus = useRef<number | null>(null);
 
   const { items, highlighted, setHighlighted, moveHighlight, close } = useSuggestions(
     source,
@@ -44,14 +44,16 @@ export function ParticipantField({
   );
 
   // Focus can only move after the parent re-renders with the shorter list, so it
-  // is restored here rather than synchronously inside remove().
+  // is restored here rather than synchronously inside remove(). Held in a ref so
+  // clearing it does not trigger another render.
   useEffect(() => {
-    if (focusTarget === null) return;
-    const node = tagRefs.current[Math.min(focusTarget, participants.length - 1)];
+    const target = pendingFocus.current;
+    if (target === null) return;
+    pendingFocus.current = null;
+    const node = tagRefs.current[Math.min(target, participants.length - 1)];
     if (participants.length > 0 && node) node.focus();
     else inputRef.current?.focus();
-    setFocusTarget(null);
-  }, [focusTarget, participants.length]);
+  }, [participants.length]);
 
   function commit(text: string) {
     const additions = parseParticipants(text, participants);
@@ -74,9 +76,9 @@ export function ParticipantField({
   function remove(index: number) {
     const person = participants[index];
     if (!person) return;
+    pendingFocus.current = index;
     onRemove(person.id);
     setAnnouncement(t("removed", { name: person.name }));
-    setFocusTarget(index);
   }
 
   function onInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
