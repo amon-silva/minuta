@@ -1,0 +1,18 @@
+{
+  "app": {
+    "eyebrow": "Agenda and minutes",
+    "headline": "A meeting that fits the time it was given.",
+    "optional": "optional"
+  },
+  "meta": {
+    "subject": "Subject",
+    "subjectPlaceholder": "e.g. Sprint alignment",
+    "date": "Date",
+    "start": "Start",
+    "target": "Target duration (min)",
+    "link": "Meeting link",
+    "linkPlaceholder": "https://meet.google.com/…",
+    "location": "Location",
+    "locationPlaceholder": "Address, room, or landmark"
+  }
+}

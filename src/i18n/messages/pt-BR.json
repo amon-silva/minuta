@@ -1,0 +1,18 @@
+{
+  "app": {
+    "eyebrow": "Pauta e ata",
+    "headline": "Uma reunião que cabe no tempo dela.",
+    "optional": "opcional"
+  },
+  "meta": {
+    "subject": "Assunto",
+    "subjectPlaceholder": "Ex.: Alinhamento de sprint",
+    "date": "Data",
+    "start": "Início",
+    "target": "Duração alvo (min)",
+    "link": "Link da reunião",
+    "linkPlaceholder": "https://meet.google.com/…",
+    "location": "Local",
+    "locationPlaceholder": "Endereço, sala ou referência"
+  }
+}
